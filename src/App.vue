@@ -19,6 +19,33 @@
 
             <ActionBar @action="handleAction" />
 
+            <div class="gender-selector">
+              <button
+                type="button"
+                class="gender-btn"
+                :class="{ active: selectedGender === Gender.NotSet }"
+                @click="setGender(Gender.NotSet)"
+              >
+                {{ t('gender.notSet') }}
+              </button>
+              <button
+                type="button"
+                class="gender-btn"
+                :class="{ active: selectedGender === Gender.Male }"
+                @click="setGender(Gender.Male)"
+              >
+                {{ t('gender.male') }}
+              </button>
+              <button
+                type="button"
+                class="gender-btn"
+                :class="{ active: selectedGender === Gender.Female }"
+                @click="setGender(Gender.Female)"
+              >
+                {{ t('gender.female') }}
+              </button>
+            </div>
+
             <div class="action-group">
               <button
                 type="button"
@@ -96,7 +123,7 @@ import DownloadModal from '@/components/Modal/DownloadModal.vue'
 import VueColorAvatar, {
   type VueColorAvatarRef,
 } from '@/components/VueColorAvatar.vue'
-import { ActionType } from '@/enums'
+import { ActionType, Gender } from '@/enums'
 import { useAvatarOption } from '@/hooks'
 import Container from '@/layouts/Container.vue'
 import Footer from '@/layouts/Footer.vue'
@@ -128,6 +155,8 @@ const { t } = useI18n()
 
 const colorAvatarRef = ref<VueColorAvatarRef>()
 
+const selectedGender = ref<Gender>(Gender.NotSet)
+
 function handleGenerate() {
   if (Math.random() <= TRIGGER_PROBABILITY) {
     let colorfulOption = getSpecialAvatarOption()
@@ -140,13 +169,18 @@ function handleGenerate() {
     setAvatarOption(colorfulOption)
     showConfetti()
   } else {
-    const randomOption = getRandomAvatarOption(avatarOption.value)
+    const gender = selectedGender.value === Gender.NotSet ? undefined : selectedGender.value
+    const randomOption = getRandomAvatarOption({ ...avatarOption.value, gender })
     setAvatarOption(randomOption)
   }
 
   recordEvent('click_randomize', {
     event_category: 'click',
   })
+}
+
+function setGender(gender: Gender) {
+  selectedGender.value = gender
 }
 
 const downloadModalVisible = ref(false)
@@ -312,12 +346,43 @@ async function generateMultiple(count = 5 * 6) {
     }
   }
 
-  .action-group {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 4rem;
-    column-gap: 1rem;
+  .gender-selector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2rem;
+      column-gap: 0.5rem;
+
+      .gender-btn {
+        min-width: 4rem;
+        height: 2rem;
+        padding: 0 0.8rem;
+        color: var.$color-text;
+        font-size: 0.9rem;
+        background: var.$color-gray;
+        border-radius: 0.4rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        user-select: none;
+        opacity: 0.6;
+
+        &:hover {
+          opacity: 0.8;
+        }
+
+        &.active {
+          background: var.$color-accent;
+          opacity: 1;
+        }
+      }
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2rem;
+      column-gap: 1rem;
 
     @supports not (column-gap: 1rem) {
       .action-btn {

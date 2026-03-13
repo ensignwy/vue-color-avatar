@@ -42,7 +42,7 @@ export function getRandomAvatarOption(
   presetOption: Partial<AvatarOption> = {},
   useOption: Partial<AvatarOption> = {}
 ): AvatarOption {
-  const gender = getRandomValue(SETTINGS.gender)
+  const gender = presetOption.gender || getRandomValue(SETTINGS.gender)
 
   const beardList: BeardShape[] = []
   let topList: TopsShape[] = [TopsShape.Danny, TopsShape.Wave, TopsShape.Pixie]

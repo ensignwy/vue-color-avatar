@@ -19,6 +19,12 @@ export const zh = {
     borderColor: '边框颜色',
     backgroundColor: '背景颜色',
     colors: '颜色',
+    gender: '性别',
+  },
+  gender: {
+    male: '男性',
+    female: '女性',
+    notSet: '随机',
   },
   widgetType: {
     [WidgetType.Face]: '脸蛋',
