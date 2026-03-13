@@ -15,6 +15,7 @@ export const zh = {
     close: '关闭',
   },
   label: {
+    gender: '性别',
     wrapperShape: '头像形状',
     borderColor: '边框颜色',
     backgroundColor: '背景颜色',
@@ -37,6 +38,11 @@ export const zh = {
     circle: '圆形',
     square: '方形',
     squircle: '方圆形',
+  },
+  gender: {
+    random: '随机',
+    male: '男生',
+    female: '女生',
   },
   text: {
     codeModalTitle: '配置代码',

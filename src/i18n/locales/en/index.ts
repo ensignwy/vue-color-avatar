@@ -15,6 +15,7 @@ export const en = {
     close: 'Close',
   },
   label: {
+    gender: 'Gender',
     wrapperShape: 'Avatar Shape',
     borderColor: 'Border Color',
     backgroundColor: 'Background Color',
@@ -37,6 +38,11 @@ export const en = {
     circle: 'Circle',
     square: 'Square',
     squircle: 'Squircle',
+  },
+  gender: {
+    random: 'Random',
+    male: 'Male',
+    female: 'Female',
   },
   text: {
     codeModalTitle: 'Code',
