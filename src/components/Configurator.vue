@@ -1,6 +1,20 @@
 <template>
   <PerfectScrollbar class="configurator-scroll">
     <div class="configurator">
+      <SectionWrapper :title="t('label.gender')">
+        <ul class="gender-list">
+          <li
+            v-for="g in genderOptions"
+            :key="g.value"
+            class="gender-item"
+            :class="{ active: selectedGender === g.value }"
+            @click="selectGender(g.value)"
+          >
+            {{ g.label }}
+          </li>
+        </ul>
+      </SectionWrapper>
+
       <SectionWrapper :title="t('label.wrapperShape')">
         <ul class="wrapper-shape">
           <li
@@ -117,7 +131,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import PerfectScrollbar from '@/components/PerfectScrollbar.vue'
@@ -126,6 +140,7 @@ import {
   type WidgetShape,
   type WrapperShape,
   BeardShape,
+  Gender,
   WidgetType,
 } from '@/enums'
 import { useAvatarOption } from '@/hooks'
@@ -135,6 +150,22 @@ import { previewData } from '@/utils/dynamic-data'
 const { t } = useI18n()
 
 const [avatarOption, setAvatarOption] = useAvatarOption()
+
+const selectedGender = ref<Gender>(Gender.NotSet)
+
+const genderOptions = computed(() => [
+  { value: Gender.NotSet, label: t('gender.random') },
+  { value: Gender.Male, label: t('gender.male') },
+  { value: Gender.Female, label: t('gender.female') },
+])
+
+function selectGender(gender: Gender) {
+  selectedGender.value = gender
+}
+
+defineExpose({
+  selectedGender,
+})
 
 const sectionList = reactive(Object.values(WidgetType))
 const sections = ref<
@@ -272,6 +303,31 @@ function getWidgetColor(type: string) {
 .configurator {
   width: 100%;
   color: var.$color-text;
+
+  .gender-list {
+    display: flex;
+    align-items: center;
+
+    .gender-item {
+      padding: 0.4rem 0.8rem;
+      margin-right: 0.5rem;
+      color: var.$color-text;
+      font-size: 0.9rem;
+      background-color: transparent;
+      border-radius: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+
+      &:hover {
+        background-color: lighten(var.$color-configurator, 5);
+      }
+
+      &.active {
+        color: var.$color-page-bg;
+        background-color: var.$color-accent;
+      }
+    }
+  }
 
   .wrapper-shape {
     display: flex;
