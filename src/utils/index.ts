@@ -40,9 +40,10 @@ export function getRandomFillColor(colors = SETTINGS.commonColors) {
 
 export function getRandomAvatarOption(
   presetOption: Partial<AvatarOption> = {},
-  useOption: Partial<AvatarOption> = {}
+  useOption: Partial<AvatarOption> = {},
+  genderOverride?: Gender
 ): AvatarOption {
-  const gender = getRandomValue(SETTINGS.gender)
+  const gender = genderOverride || getRandomValue(SETTINGS.gender)
 
   const beardList: BeardShape[] = []
   let topList: TopsShape[] = [TopsShape.Danny, TopsShape.Wave, TopsShape.Pixie]

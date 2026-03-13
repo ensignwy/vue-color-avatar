@@ -79,7 +79,7 @@
     />
 
     <Sider>
-      <Configurator />
+      <Configurator ref="configuratorRef" />
     </Sider>
   </main>
 </template>
@@ -96,7 +96,7 @@ import DownloadModal from '@/components/Modal/DownloadModal.vue'
 import VueColorAvatar, {
   type VueColorAvatarRef,
 } from '@/components/VueColorAvatar.vue'
-import { ActionType } from '@/enums'
+import { ActionType, Gender } from '@/enums'
 import { useAvatarOption } from '@/hooks'
 import Container from '@/layouts/Container.vue'
 import Footer from '@/layouts/Footer.vue'
@@ -127,8 +127,12 @@ const [avatarOption, setAvatarOption] = useAvatarOption()
 const { t } = useI18n()
 
 const colorAvatarRef = ref<VueColorAvatarRef>()
+const configuratorRef = ref<{ selectedGender: { value: Gender } } | null>(null)
 
 function handleGenerate() {
+  const selectedGender = configuratorRef.value?.selectedGender.value
+  const genderOverride = selectedGender !== Gender.NotSet ? selectedGender : undefined
+
   if (Math.random() <= TRIGGER_PROBABILITY) {
     let colorfulOption = getSpecialAvatarOption()
     while (
@@ -140,7 +144,7 @@ function handleGenerate() {
     setAvatarOption(colorfulOption)
     showConfetti()
   } else {
-    const randomOption = getRandomAvatarOption(avatarOption.value)
+    const randomOption = getRandomAvatarOption(avatarOption.value, {}, genderOverride)
     setAvatarOption(randomOption)
   }
 
@@ -241,13 +245,16 @@ watchEffect(() => {
 async function generateMultiple(count = 5 * 6) {
   const { default: hash } = await import('object-hash')
 
+  const selectedGender = configuratorRef.value?.selectedGender.value
+  const genderOverride = selectedGender !== Gender.NotSet ? selectedGender : undefined
+
   const avatarMap = [...Array(count)].reduce<Map<string, AvatarOption>>(
     (res) => {
       let randomAvatarOption: AvatarOption
       let hashKey: string
 
       do {
-        randomAvatarOption = getRandomAvatarOption(avatarOption.value)
+        randomAvatarOption = getRandomAvatarOption(avatarOption.value, {}, genderOverride)
         hashKey = hash.sha1(randomAvatarOption)
       } while (
         randomAvatarOption.background.color === 'transparent' ||

@@ -19,6 +19,12 @@ export const en = {
     borderColor: 'Border Color',
     backgroundColor: 'Background Color',
     colors: 'colors',
+    gender: 'Gender',
+  },
+  gender: {
+    male: 'Male',
+    female: 'Female',
+    random: 'Random',
   },
   widgetType: {
     [WidgetType.Face]: 'Face',
