@@ -1,6 +1,27 @@
 <template>
   <PerfectScrollbar class="configurator-scroll">
     <div class="configurator">
+      <SectionWrapper :title="t('label.gender')">
+        <ul class="gender-list">
+          <li
+            class="gender-list__item"
+            :class="{ active: avatarOption.gender === undefined }"
+            @click="switchGender(undefined)"
+          >
+            {{ t('gender.random') }}
+          </li>
+          <li
+            v-for="gender in SETTINGS.gender"
+            :key="gender"
+            class="gender-list__item"
+            :class="{ active: avatarOption.gender === gender }"
+            @click="switchGender(gender)"
+          >
+            {{ t(`gender.${gender}`) }}
+          </li>
+        </ul>
+      </SectionWrapper>
+
       <SectionWrapper :title="t('label.wrapperShape')">
         <ul class="wrapper-shape">
           <li
@@ -122,13 +143,10 @@ import { useI18n } from 'vue-i18n'
 
 import PerfectScrollbar from '@/components/PerfectScrollbar.vue'
 import SectionWrapper from '@/components/SectionWrapper.vue'
-import {
-  type WidgetShape,
-  type WrapperShape,
-  BeardShape,
-  WidgetType,
-} from '@/enums'
+import type { Gender, WidgetShape, WrapperShape } from '@/enums'
+import { BeardShape, WidgetType } from '@/enums'
 import { useAvatarOption } from '@/hooks'
+import { getRandomAvatarOption } from '@/utils'
 import { AVATAR_LAYER, SETTINGS } from '@/utils/constant'
 import { previewData } from '@/utils/dynamic-data'
 
@@ -213,6 +231,14 @@ function switchBgColor(bgColor: string) {
   }
 }
 
+function switchGender(gender: Gender | undefined) {
+  const newOption = getRandomAvatarOption({
+    ...avatarOption.value,
+    gender,
+  })
+  setAvatarOption(newOption)
+}
+
 function switchWidget(widgetType: WidgetType, widgetShape: WidgetShape) {
   if (widgetShape && avatarOption.value.widgets?.[widgetType]) {
     setAvatarOption({
@@ -272,6 +298,25 @@ function getWidgetColor(type: string) {
 .configurator {
   width: 100%;
   color: var.$color-text;
+
+  .gender-list {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .gender-list__item {
+      padding: 0.4rem 0.8rem;
+      border-radius: 1rem;
+      background-color: var.$color-gray;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &.active {
+        background-color: var.$color-accent;
+        color: white;
+      }
+    }
+  }
 
   .wrapper-shape {
     display: flex;

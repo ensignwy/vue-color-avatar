@@ -137,10 +137,14 @@ function handleGenerate() {
       colorfulOption = getSpecialAvatarOption()
     }
     colorfulOption.wrapperShape = avatarOption.value.wrapperShape
+    colorfulOption.gender = avatarOption.value.gender
     setAvatarOption(colorfulOption)
     showConfetti()
   } else {
-    const randomOption = getRandomAvatarOption(avatarOption.value)
+    const randomOption = getRandomAvatarOption({
+      ...avatarOption.value,
+      gender: avatarOption.value.gender,
+    })
     setAvatarOption(randomOption)
   }
 
@@ -247,7 +251,10 @@ async function generateMultiple(count = 5 * 6) {
       let hashKey: string
 
       do {
-        randomAvatarOption = getRandomAvatarOption(avatarOption.value)
+        randomAvatarOption = getRandomAvatarOption({
+          ...avatarOption.value,
+          gender: avatarOption.value.gender,
+        })
         hashKey = hash.sha1(randomAvatarOption)
       } while (
         randomAvatarOption.background.color === 'transparent' ||
